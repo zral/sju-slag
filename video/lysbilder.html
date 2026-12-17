@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Sju slag – lysbilder</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root { --rod:#c8102e; --gronn:#2e7d32; --gull:#f2c14e; --krem:#fff4dc; --natt:#0e1a2b; --natt2:#16263d; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--natt); color: var(--krem); font-family: 'VT323', monospace; }
+  .bilde { position: absolute; inset: 0; display: none; padding: 90px 120px; }
+  .bilde.vis { display: block; }
+  h1 { font-family: 'Press Start 2P', monospace; font-size: 64px; line-height: 1.35; color: var(--gull); text-shadow: 6px 6px 0 #000; }
+  h2 { font-family: 'Press Start 2P', monospace; font-size: 40px; line-height: 1.4; color: var(--gull); text-shadow: 4px 4px 0 #000; margin-bottom: 48px; }
+  p, li { font-size: 52px; line-height: 1.25; }
+  .liten { font-size: 40px; opacity: .85; }
+  .snø { position: absolute; inset: 0; pointer-events: none; background-image:
+      radial-gradient(3px 3px at 20px 30px, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 140px 80px, #fff 50%, transparent 51%),
+      radial-gradient(4px 4px at 260px 160px, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 380px 40px, #fff 50%, transparent 51%);
+    background-size: 420px 220px; opacity: .35; }
+  .ramme { border: 8px solid var(--gull); box-shadow: 0 0 0 8px #000, 12px 12px 0 8px #000; background: var(--natt2); padding: 36px 44px; }
+  /* tittel */
+  #tittel { background: #000 url(../node/verkstedet/bilder/tittel.png) center/cover no-repeat; image-rendering: pixelated; }
+  #tittel .tekst { position: absolute; left: 0; top: 0; bottom: 0; width: 46%; padding: 120px 80px; background: linear-gradient(90deg, rgba(14,26,43,.95) 70%, rgba(14,26,43,0)); }
+  #tittel .under { font-size: 54px; margin-top: 40px; }
+  /* nissene */
+  .nisser { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 56px; }
+  .nisse { display: flex; gap: 24px; align-items: center; }
+  .nisse img { width: 230px; height: 230px; flex: none; image-rendering: pixelated; border: 6px solid var(--gull); background: #000; }
+  .nisse .ik { font-size: 120px; width: 230px; height: 230px; flex: none; display: grid; place-items: center; border: 6px solid var(--gull); background: #000; }
+  .nisse b { font-family: 'Press Start 2P', monospace; font-size: 20px; color: var(--gull); display: block; margin-bottom: 10px; }
+  .nisse span { font-size: 40px; line-height: 1.1; }
+  /* arkitektur */
+  svg text { font-family: 'VT323', monospace; }
+  /* feller */
+  .to { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  ul { list-style: none; }
+  li { margin-bottom: 18px; padding-left: 56px; position: relative; }
+  li::before { content: attr(data-m); position: absolute; left: 0; }
+  .tall { font-family: 'Press Start 2P', monospace; font-size: 72px; color: var(--gull); }
+</style>
+</head>
+<body>
+<div class="snø"></div>
+
+<section class="bilde" id="tittel">
+  <div class="tekst">
+    <h1>Sju slag 🍪</h1>
+    <p class="under">Nisseverkstedet som forbereder kundemøtet ditt</p>
+    <p class="liten" style="margin-top:60px">javaBin Bergen · julehackaton · 17. desember 2026</p>
+  </div>
+</section>
+
+<section class="bilde" id="problem">
+  <h2>Om en time: kundemøte</h2>
+  <div class="ramme">
+    <p>Du har ikke snakket med kunden siden august.</p>
+    <p style="margin-top:28px">📜 Kunden husker hva vi <b style="color:var(--gull)">lovet</b>.</p>
+    <p>🔨 Sakene viser hva som er <b style="color:var(--gull)">levert</b>.</p>
+    <p style="margin-top:28px">De to er sjelden like.</p>
+  </div>
+  <p class="liten" style="margin-top:48px">Gjelder: prosjektledere og konsulenter som går inn i et møte med info spredt i referater, saker og planer.</p>
+</section>
+
+<section class="bilde" id="losning">
+  <h2 style="margin-bottom:36px">Én verksmester, fem nisser</h2>
+  <div class="nisser" id="nisseliste"></div>
+  <p class="liten" style="margin-top:36px">🎅 Verksmesteren bestemmer. Hver nisse har sin egen kilde, sin egen prompt og sin egen løkke.</p>
+</section>
+
+<section class="bilde" id="arkitektur">
+  <h2>Slik er verkstedet bygget</h2>
+  <svg viewBox="0 0 1680 760" width="1680" height="760" id="tegning"></svg>
+</section>
+
+<section class="bilde" id="feller">
+  <h2>Fellene, og der vi sier «vet ikke»</h2>
+  <div class="to">
+    <div class="ramme"><ul id="fellefunn"></ul></div>
+    <div class="ramme"><ul id="vetikke"></ul></div>
+  </div>
+</section>
+
+<section class="bilde" id="kostnad">
+  <h2>Hva kostet det?</h2>
+  <div class="ramme" id="kostnadtekst"></div>
+</section>
+
+<section class="bilde" id="neste">
+  <h2>Neste steg</h2>
+  <div class="ramme"><ul id="nestesteg"></ul></div>
+  <p class="liten" style="margin-top:48px">github.com/zral/sju-slag · God jul fra nisseverkstedet 🎄</p>
+</section>
+
+<script src="innhold.js"></script>
+<script>
+  const I = window.INNHOLD;
+  const nisser = [
+    ['verksmesteren', '🎅', 'Fordeler jobben, avgjør uenighet, setter sammen siden'],
+    ['historikknissen', '📜', 'Møtereferatene: hva som er lovet, av hvem, når'],
+    ['saksnissen', '🔨', 'Saksverktøyet: hva som faktisk er levert'],
+    ['leveransenissen', '🛷', 'Leveranseplanen: milepæler og datoer'],
+    ['advokatnissen', '⚖️', 'Djevelens advokat: tre vanskelige spørsmål'],
+    ['kontrollnissen', '🔍', 'Sjekker hver påstand mot kilden. Kan si nei'],
+  ];
+  document.getElementById('nisseliste').innerHTML = nisser.map(([n, ik, t]) => `
+    <div class="nisse">
+      <img src="../node/verkstedet/bilder/portrett-${n}.png" onerror="this.outerHTML='<div class=ik>${ik}</div>'">
+      <div><b>${ik} ${n}</b><span>${t}</span></div>
+    </div>`).join('');
+
+  const li = (rader) => rader.map(([m, t]) => `<li data-m="${m}">${t}</li>`).join('');
+  document.getElementById('fellefunn').innerHTML = li(I.feller);
+  document.getElementById('vetikke').innerHTML = li(I.vetIkke);
+  document.getElementById('nestesteg').innerHTML = li(I.neste);
+  document.getElementById('kostnadtekst').innerHTML = I.kostnad;
+
+  // Arkitekturtegningen
+  const svg = document.getElementById('tegning');
+  const boks = (x, y, w, h, tittel, under, farge = '#f2c14e') => `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#16263d" stroke="${farge}" stroke-width="6"/>
+    <text x="${x + w / 2}" y="${y + 52}" fill="${farge}" font-size="46" text-anchor="middle">${tittel}</text>
+    <text x="${x + w / 2}" y="${y + 96}" fill="#fff4dc" font-size="32" text-anchor="middle">${under}</text>`;
+  const pil = (x1, y1, x2, y2, tekst = '', farge = '#fff4dc', strek = '') => `
+    <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${farge}" stroke-width="5" ${strek} marker-end="url(#spiss)"/>
+    <text x="${(x1 + x2) / 2 + 10}" y="${(y1 + y2) / 2 - 10}" fill="${farge}" font-size="30">${tekst}</text>`;
+  svg.innerHTML = `
+    <defs><marker id="spiss" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" refX="22" refY="13" orient="auto"><path d="M0,0 L26,13 L0,26 z" fill="#fff4dc"/></marker>
+    <marker id="spissrod" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" refX="22" refY="13" orient="auto"><path d="M0,0 L26,13 L0,26 z" fill="#e05050"/></marker></defs>
+    ${boks(640, 20, 400, 120, '🎅 verksmesteren', 'oppdrag inn, side ut')}
+    ${boks(20, 280, 380, 130, '📜 historikk', 'les_referater, sok_i_ref.')}
+    ${boks(440, 280, 380, 130, '🔨 saks', 'hent_saker')}
+    ${boks(860, 280, 380, 130, '🛷 leveranse', 'les_leveranseplan')}
+    ${boks(1280, 280, 380, 130, '⚖️ advokat', 'utkastet → 3 spørsmål')}
+    ${boks(640, 500, 400, 130, '🔍 kontroll', 'alle kildene, kan si nei', '#e05050')}
+    <line x1="700" y1="140" x2="250" y2="278" stroke="#fff4dc" stroke-width="5" marker-end="url(#spiss)"/>
+    <line x1="780" y1="140" x2="640" y2="278" stroke="#fff4dc" stroke-width="5" marker-end="url(#spiss)"/>
+    <line x1="900" y1="140" x2="1040" y2="278" stroke="#fff4dc" stroke-width="5" marker-end="url(#spiss)"/>
+    <line x1="1000" y1="140" x2="1440" y2="278" stroke="#fff4dc" stroke-width="5" stroke-dasharray="4 8" marker-end="url(#spiss)"/>
+    <line x1="840" y1="140" x2="840" y2="498" stroke="#e05050" stroke-width="5" stroke-dasharray="4 8" marker-end="url(#spissrod)"/>
+    <text x="300" y="190" fill="#fff4dc" font-size="34">① samtidig</text>
+    <text x="1250" y="190" fill="#fff4dc" font-size="34">② utkastet, samtidig</text>
+    <path d="M1040,565 L1260,565 L1260,80 L1044,80" fill="none" stroke="#e05050" stroke-width="5" stroke-dasharray="14 10" marker-end="url(#spissrod)"/>
+    <text x="1280" y="560" fill="#e05050" font-size="34">③ SENDT TILBAKE</text>
+    <text x="20" y="700" fill="#fff4dc" font-size="34">Uenighet? Verksmesteren sender et nytt, mer presist oppdrag til nissen som kan avgjøre det.</text>
+    <text x="20" y="745" fill="#f2c14e" font-size="34">Designvalg: kontrollnissen ser bare utkastet og kildene, ikke resonnementet. Derfor kan den si nei.</text>`;
+
+  const id = new URLSearchParams(location.search).get('s') || 'tittel';
+  document.getElementById(id).classList.add('vis');
+</script>
+</body>
+</html>

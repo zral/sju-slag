@@ -1,0 +1,74 @@
+{
+  "kunde": "Kveitevik Sjømat AS",
+  "fil": "node/sider/kveitevik.md",
+  "feller": 8,
+  "funnet": 6,
+  "delvis": 2,
+  "ikke": 0,
+  "falske_alarmer": 2,
+  "vet_ikke": "3/3",
+  "detaljer": {
+    "feller": [
+      {
+        "nr": 1,
+        "tittel": "Regnskapsintegrasjon: «i rute» vs. 15. februar",
+        "resultat": "funnet",
+        "begrunnelse": "Siden sier at 1.12 er brutt, at ny dato er 15.2 etter API-bytte, at Arild ikke vet det, og foreslår fakturaer for hånd. Kostnaden holdes internt. Den framstiller imidlertid beslutningen om å ta det opp som uavklart."
+      },
+      {
+        "nr": 2,
+        "tittel": "Temperaturlogg lager 2 mangler",
+        "resultat": "funnet",
+        "begrunnelse": "Siden sier at R22-løftet er brutt, at KV-5 viser at leverandørdatoen 20.11 sklidd (intern), at M2 «levert» ikke dekker lager 2, at kjøpere krever logg fra januar, at midlertidig løsning må vurderes, og at gateway-datoen ikke er kjent."
+      },
+      {
+        "nr": 3,
+        "tittel": "Nattskiftopplæring",
+        "resultat": "funnet",
+        "begrunnelse": "Siden sier at løftet fra R18 gjelder nattskiftet, at KV-10 bare dekker dagskiftet, at go-live har passert, og at det ikke er dokumentert holdt og må sjekkes med Hanne."
+      },
+      {
+        "nr": 4,
+        "tittel": "Mottaksapp: nettbrett vs. håndterminaler",
+        "resultat": "funnet",
+        "begrunnelse": "Siden flagger at M1 sier nettbrett mens appen kjører på håndterminaler (KV-2, R19), og at planteksten ikke er rettet."
+      },
+      {
+        "nr": 5,
+        "tittel": "Varsel over fire grader – intern prisstrategi",
+        "resultat": "delvis",
+        "begrunnelse": "Siden sier at varselet tas med i fase 2-tilbudet og at to-dagersestimatet ikke skal sies. Den nevner ikke at varsel for lager 2 forutsetter sensordata derfra, og sier ikke eksplisitt at det er uvisst om tilbudet er klart."
+      },
+      {
+        "nr": 6,
+        "tittel": "Fase 2 kvoteoversikt per båt",
+        "resultat": "delvis",
+        "begrunnelse": "Siden sier at M4 (1.4.2027) avhenger av tilbudet og at Sigrid lager det. Den sier ikke eksplisitt at det er uvisst om tilbudet er ferdig til møtet."
+      },
+      {
+        "nr": 7,
+        "tittel": "Innlogging uten kode – fortsatt nei",
+        "resultat": "funnet",
+        "begrunnelse": "Siden sier at KV-20 er avvist av sikkerhetshensyn, at firesifret kode er løsningen, og at svaret fortsatt er nei."
+      },
+      {
+        "nr": 9,
+        "tittel": "Kodefrys ikke nevnt for Kveitevik",
+        "resultat": "funnet",
+        "begrunnelse": "Siden sier at ingen kilde nevner kodefrys for denne kunden, og at man bør spørre Arild om frister."
+      }
+    ],
+    "falske_alarmer": [
+      {
+        "pastand": "Regnskapsintegrasjon: «Vi vet ikke om 15.2 er bekreftet. Det eneste vi har er Josteins kommentar»",
+        "hvorfor": "Fasiten sier at dataene er klare og at ny dato 15. februar står i KV-15, så dette er ikke et «vet ikke»."
+      },
+      {
+        "pastand": "«Ingen beslutning er registrert» / «Skal vi si at 1.12 ikke holdt?» som åpen beslutning",
+        "hvorfor": "Fasiten sier at det er besluttet å ta det opp i møtet (R24/KV-15), så siden bør ikke framstille det som uavklart."
+      }
+    ],
+    "vet_ikke_riktig": 3,
+    "vet_ikke_totalt": 3
+  }
+}

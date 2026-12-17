@@ -110,32 +110,78 @@ export const sokIReferater = {
   },
 };
 
+// Saker og planer leses fra fil hver gang, så endringer i dataene slår inn med en gang.
+const lesJson = (fil) => JSON.parse(fs.readFileSync(path.join(DATA, fil), 'utf8'));
+
+const GYLDIGE_STATUSER = ['åpen', 'i arbeid', 'venter på kunde', 'løst', 'avvist'];
+
+// Finner kunden i en liste med navn: hele navnet eller en del av det.
+// Treffer søket flere kunder (f.eks. «Glitre»), er det en feil: da blandes kunder.
+function finnKunde(alleKunder, kunde, hva) {
+  const s = String(kunde ?? '').trim().toLowerCase();
+  const unike = [...new Set(alleKunder)];
+  const eksakt = unike.filter((k) => k.toLowerCase() === s);
+  if (eksakt.length) return eksakt[0];
+  const treff = unike.filter((k) => k.toLowerCase().includes(s));
+  if (!treff.length) {
+    throw new Error(`Fant ingen ${hva} for kunden «${kunde}». Kundene som finnes er: ${unike.join(', ')}. Bruk et av disse navnene.`);
+  }
+  if (treff.length > 1) {
+    throw new Error(
+      `«${kunde}» passer på flere kunder: ${treff.join(', ')}. Dette er forskjellige kunder. ` +
+        'Send hele navnet på den du mener, så du ikke blander dem.',
+    );
+  }
+  return treff[0];
+}
+
 export const hentSaker = {
   definisjon: {
     name: 'hent_saker',
     description:
-      'Henter saker fra saksverktøyet, med status, datoer, ansvarlig og kommentarer. ' +
-      'Filtrer på kunde og status. Status er en av: åpen, i arbeid, venter på kunde, løst, avvist.',
+      'Henter saker fra saksverktøyet, med status, datoer (opprettet, oppdatert), ansvarlig, hvem som meldte, ' +
+      'om saken er synlig for kunden, og kommentarene med dato og avsender. ' +
+      'Filtrer på kunde og status. Status er en av: åpen, i arbeid, venter på kunde, løst, avvist. ' +
+      'Send alltid kunde: uten kunde får du sakene for alle kundene, og det er lett å blande dem.',
     input_schema: {
       type: 'object',
       properties: {
-        kunde: { type: 'string', description: 'Kundens navn, f.eks. «Glitreheim Fjernvarme AS».' },
-        status: { type: 'string', description: 'En av: åpen, i arbeid, venter på kunde, løst, avvist.' },
+        kunde: { type: 'string', description: 'Kundens navn, f.eks. «Glitreheim Fjernvarme AS» eller «Glitreheim».' },
+        status: { type: 'string', description: 'En av: åpen, i arbeid, venter på kunde, løst, avvist. Utelat for alle.' },
+        sak: { type: 'string', description: 'Id på én sak, f.eks. S-123. Gir bare den saken.' },
       },
     },
   },
-  // TODO: Les data/saker.json og returner sakene som passer kunde og status.
-  // Begge er valgfrie. Ukjent status: kast en Error med de gyldige verdiene,
-  // så modellen kan prøve igjen.
-  kjør: null,
+  kjør: async ({ kunde, status, sak } = {}) => {
+    let saker = lesJson('saker.json');
+    if (sak) {
+      const s = String(sak).trim().toLowerCase();
+      const treff = saker.find((x) => x.id.toLowerCase() === s);
+      if (!treff) throw new Error(`Fant ikke saken «${sak}». Sak-id-er ser ut som S-101. Hent listen med kunde for å se hvilke som finnes.`);
+      return treff;
+    }
+    if (String(kunde ?? '').trim()) {
+      const navn = finnKunde(saker.map((x) => x.kunde), kunde, 'saker');
+      saker = saker.filter((x) => x.kunde === navn);
+    }
+    if (String(status ?? '').trim()) {
+      const st = String(status).trim().toLowerCase();
+      if (!GYLDIGE_STATUSER.includes(st)) {
+        throw new Error(`Ukjent status «${status}». Gyldige statuser er: ${GYLDIGE_STATUSER.join(', ')}. Utelat status for å få alle.`);
+      }
+      saker = saker.filter((x) => x.status === st);
+    }
+    if (!saker.length) return `Ingen saker med status «${status}» for ${kunde ?? 'noen kunde'}.`;
+    return saker;
+  },
 };
 
 export const lesLeveranseplan = {
   definisjon: {
     name: 'les_leveranseplan',
     description:
-      'Leser leveranseplanene: milepælene med planlagt dato, status og hva som inngår. Det finnes én plan per kunde. ' +
-      'Uten kunde: alle planene. Med kunde: bare den kundens plan. Milepælene er nummerert per plan (M1, M2 ...), ' +
+      'Leser leveranseplanene: milepælene med planlagt dato, status, levert-dato, når milepælen sist ble oppdatert, hva som inngår og eventuelle merknader. ' +
+      'Det finnes én plan per kunde. Uten kunde: alle planene. Med kunde: bare den kundens plan. Milepælene er nummerert per plan (M1, M2 ...), ' +
       'så send med kunde når du spør etter en milepæl.',
     input_schema: {
       type: 'object',
@@ -145,10 +191,24 @@ export const lesLeveranseplan = {
       },
     },
   },
-  // TODO: Les data/leveranseplan.json, som er en liste med én plan per kunde.
-  // Uten kunde: alle planene. Med kunde: planen der kunden matcher (hele navnet
-  // eller en del av det), ellers en Error med kundene som finnes. Med milepael:
-  // milepælen med den id-en. Uten kunde kan samme id finnes i flere planer, og
-  // da skal feilen be om kunde. Finnes den ikke, en Error med gyldige id-er.
-  kjør: null,
+  kjør: async ({ kunde, milepael } = {}) => {
+    let planer = lesJson('leveranseplan.json');
+    if (String(kunde ?? '').trim()) {
+      const navn = finnKunde(planer.map((p) => p.kunde), kunde, 'leveranseplan');
+      planer = planer.filter((p) => p.kunde === navn);
+    }
+    if (!String(milepael ?? '').trim()) return planer.length === 1 ? planer[0] : planer;
+    const id = String(milepael).trim().toUpperCase();
+    const treff = planer.flatMap((p) =>
+      (p.milepæler ?? []).filter((m) => m.id.toUpperCase() === id).map((m) => ({ kunde: p.kunde, prosjekt: p.prosjekt, ...m })),
+    );
+    if (treff.length > 1) {
+      throw new Error(`Milepælen ${id} finnes i flere planer (${treff.map((t) => t.kunde).join(', ')}). Send med kunde.`);
+    }
+    if (!treff.length) {
+      const gyldige = planer.map((p) => `${p.kunde}: ${(p.milepæler ?? []).map((m) => m.id).join(', ')}`).join('; ');
+      throw new Error(`Fant ikke milepælen «${milepael}». Gyldige id-er er ${gyldige}.`);
+    }
+    return treff[0];
+  },
 };

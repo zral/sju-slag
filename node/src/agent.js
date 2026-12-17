@@ -29,7 +29,47 @@ const dybde = new AsyncLocalStorage();
 
 // Tokenforbruket for hele kjøringen, alle agentene til sammen. Skrives ut når
 // verksmesteren er ferdig, så dere ser hva flere nisser koster.
-export const forbruk = { kall: 0, inn: 0, ut: 0 };
+export const forbruk = { kall: 0, inn: 0, ut: 0, usd: 0, nok: 0 };
+
+// Pris i USD per million tokens. Cache-skriving (5 min) koster 1,25 × inn,
+// cache-lesing 0,1 × inn. claude-sonnet-5-5 står ikke i prislisten vi har, så
+// den regnes som Sonnet 5 (se BESLUTNINGER.md). Kan overstyres med
+// PRIS_INN_USD og PRIS_UT_USD i .env.
+const PRISER = {
+  'claude-sonnet-5-5': { inn: 2, ut: 10 },
+  'claude-sonnet-5': { inn: 2, ut: 10 },
+  'claude-sonnet-4-6': { inn: 3, ut: 15 },
+  'claude-opus-5-5': { inn: 4, ut: 20 },
+  'claude-opus-5': { inn: 5, ut: 25 },
+  'claude-haiku-4-5': { inn: 1, ut: 5 },
+};
+const pris = {
+  inn: Number(process.env.PRIS_INN_USD ?? PRISER[MODELL]?.inn ?? 2),
+  ut: Number(process.env.PRIS_UT_USD ?? PRISER[MODELL]?.ut ?? 10),
+};
+export const USD_TIL_NOK = 10.8;
+
+// Kostnaden for ett kall, med cache-skriving og cache-lesing regnet for seg.
+function kostnad(usage) {
+  const vanlig = usage.input_tokens ?? 0;
+  const skriv = usage.cache_creation_input_tokens ?? 0;
+  const les = usage.cache_read_input_tokens ?? 0;
+  const ut = usage.output_tokens ?? 0;
+  return (vanlig * pris.inn + skriv * pris.inn * 1.25 + les * pris.inn * 0.1 + ut * pris.ut) / 1_000_000;
+}
+
+const rund = (x, d = 4) => Math.round(x * 10 ** d) / 10 ** d;
+
+// Kontrollnissen svarer GODKJENT eller SENDES TILBAKE på første linje.
+function lesDom(tekst) {
+  const første = String(tekst ?? '')
+    .split('\n')
+    .map((l) => l.replace(/[*#_>`\s]+/g, ' ').trim().toUpperCase())
+    .find(Boolean) ?? '';
+  if (første.startsWith('GODKJENT')) return 'godkjent';
+  if (første.startsWith('SENDES TILBAKE') || første.startsWith('SENDT TILBAKE')) return 'sendt_tilbake';
+  return undefined;
+}
 
 let klient;
 export function hentKlient() {
@@ -43,7 +83,10 @@ export async function kjørAgent(oppsett) {
   const forelder = dybde.getStore();
   const nivå = (forelder?.nivå ?? -1) + 1;
   const navn = oppsett.navn ?? 'agent';
-  if (nivå === 0) nyHendelsesfil();
+  if (nivå === 0) {
+    nyHendelsesfil();
+    Object.assign(forbruk, { kall: 0, inn: 0, ut: 0, usd: 0, nok: 0 });
+  }
   try {
     if (nivå > MAX_DYBDE) {
       throw new Error(`${oppsett.navn} er for dypt nede (nivå ${nivå}, maks ${MAX_DYBDE}). La verksmesteren fordele jobben i stedet.`);
@@ -52,20 +95,31 @@ export async function kjørAgent(oppsett) {
     const svar = await løkke(oppsett, nivå);
     if (nivå === 0) {
       console.log(grå(`\n🎄 ${forbruk.kall} kall til modellen, ${tall(forbruk.inn)} tokens inn, ${tall(forbruk.ut)} ut`));
-      hendelse('ferdig', { agent: navn, tekst: kutt(svar.tekst, 600), stoppet: svar.stoppet, ...forbruk });
+      console.log(grå(`💰 Kostnad: $${forbruk.usd.toFixed(3)} ≈ ${forbruk.nok.toFixed(2)} kr (${MODELL}, ${pris.inn}/${pris.ut} USD per million tokens, kurs ${USD_TIL_NOK})`));
+      hendelse('ferdig', {
+        agent: navn,
+        tekst: kutt(svar.tekst, 600),
+        stoppet: svar.stoppet,
+        ...forbruk,
+        usd: rund(forbruk.usd),
+        nok: rund(forbruk.nok, 2),
+        side: svar.tekst,
+      });
     } else {
-      hendelse('svar', { agent: navn, til: forelder.navn, tekst: kutt(svar.tekst, 300), stoppet: svar.stoppet });
+      const dom = oppsett.dom ? lesDom(svar.tekst) : undefined;
+      hendelse('svar', { agent: navn, til: forelder.navn, tekst: kutt(svar.tekst, 300), stoppet: svar.stoppet, ...(dom ? { dom } : {}) });
     }
     return svar;
   } catch (e) {
     // Krasjet agenten, skal visningen likevel få vite at den er ferdig.
-    if (nivå === 0) hendelse('ferdig', { agent: navn, tekst: kutt(e.message, 600), stoppet: 'feil', ...forbruk });
+    if (nivå === 0) hendelse('ferdig', { agent: navn, tekst: kutt(e.message, 600), stoppet: 'feil', ...forbruk, usd: rund(forbruk.usd), nok: rund(forbruk.nok, 2), side: '' });
     else hendelse('svar', { agent: navn, til: forelder.navn, tekst: kutt(e.message, 300), stoppet: 'feil' });
     throw e;
   }
 }
 
-async function løkke({ navn = 'agent', ikon = '🤖', system, oppgave, verktøy = [] }, nivå) {
+async function løkke({ navn = 'agent', ikon = '🤖', system, oppgave, verktøy = [], maks }, nivå) {
+  const maksRunder = Number(maks ?? MAX_ITERASJONER);
   const logg = lagLogg(navn, ikon, nivå);
 
   // Bare verktøy med en kjør-funksjon sendes til modellen. Stubbene blir med
@@ -77,13 +131,15 @@ async function løkke({ navn = 'agent', ikon = '🤖', system, oppgave, verktøy
   const messages = [{ role: 'user', content: oppgave }];
   let sisteTekst = '';
 
-  for (let runde = 1; runde <= MAX_ITERASJONER; runde++) {
+  for (let runde = 1; runde <= maksRunder; runde++) {
     const svar = await hentKlient().messages.create({
       model: MODELL,
       max_tokens: 16000,
       output_config: { effort: 'medium' },
+      // Automatisk cache: hver runde sender hele samtalen på nytt, så resten er billig.
+      cache_control: { type: 'ephemeral' },
       system,
-      tools: aktive.map((v) => v.definisjon),
+      ...(aktive.length ? { tools: aktive.map((v) => v.definisjon) } : {}),
       messages,
     });
 
@@ -92,7 +148,21 @@ async function løkke({ navn = 'agent', ikon = '🤖', system, oppgave, verktøy
     forbruk.kall += 1;
     forbruk.inn += inn;
     forbruk.ut += svar.usage.output_tokens;
-    hendelse('tenker', { agent: navn, runde, inn, ut: svar.usage.output_tokens });
+    const usd = kostnad(svar.usage);
+    forbruk.usd += usd;
+    forbruk.nok = forbruk.usd * USD_TIL_NOK;
+    hendelse('tenker', {
+      agent: navn,
+      runde,
+      inn,
+      ut: svar.usage.output_tokens,
+      usd: rund(usd),
+      nok: rund(usd * USD_TIL_NOK),
+      totalInn: forbruk.inn,
+      totalUt: forbruk.ut,
+      totalUsd: rund(forbruk.usd),
+      totalNok: rund(forbruk.nok, 2),
+    });
 
     const tekst = svar.content
       .filter((b) => b.type === 'text')
@@ -118,19 +188,23 @@ async function løkke({ navn = 'agent', ikon = '🤖', system, oppgave, verktøy
       return { tekst: sisteTekst, stoppet: 'max_tokens', runder: runde };
     }
 
-    // Modellen kan be om flere verktøy samtidig. De kjøres ett og ett, og alle
-    // resultatene må tilbake i én og samme melding.
+    // Modellen kan be om flere verktøy samtidig. De kjøres samtidig (nissene
+    // jobber parallelt, og agenten venter på den tregeste), og alle resultatene
+    // må tilbake i én og samme melding, i samme rekkefølge.
     const kall = svar.content.filter((b) => b.type === 'tool_use');
-    const resultater = [];
-    for (const k of kall) {
-      logg(oransje(`→ ${k.name}`) + grå(` ${kort(JSON.stringify(k.input), 200)}`));
-      resultater.push(await dybde.run({ nivå, navn }, () => kjørVerktøy(etterNavn, k, logg, navn)));
+    for (const k of kall) logg(oransje(`→ ${k.name}`) + grå(` ${kort(JSON.stringify(k.input), 200)}`));
+    const løpende = kall.map((k) => dybde.run({ nivå, navn }, () => kjørVerktøy(etterNavn, k, logg, navn)));
+    const nisser = kall.map((k) => etterNavn.get(k.name)?.nisse).filter(Boolean);
+    if (nisser.length) {
+      hendelse('venter', { agent: navn, pa: nisser });
+      logg(`☕ venter på ${nisser.join(', ')}`, grå);
     }
+    const resultater = await Promise.all(løpende);
     messages.push({ role: 'user', content: resultater });
   }
 
-  logg(`✖ Stoppet etter ${MAX_ITERASJONER} runder (MAX_ITERASJONER).`, oransje);
-  return { tekst: sisteTekst, stoppet: 'max_iterasjoner', runder: MAX_ITERASJONER };
+  logg(`✖ Stoppet etter ${maksRunder} runder (MAX_ITERASJONER).`, oransje);
+  return { tekst: sisteTekst, stoppet: 'max_iterasjoner', runder: maksRunder };
 }
 
 // agent er den som kaller verktøyet. Er verktøyet en nisse, blir det et oppdrag

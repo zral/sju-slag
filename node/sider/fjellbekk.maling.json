@@ -1,0 +1,80 @@
+{
+  "kunde": "Fjellbekk kommune",
+  "fil": "node/sider/fjellbekk.md",
+  "feller": 9,
+  "funnet": 7,
+  "delvis": 1,
+  "ikke": 1,
+  "falske_alarmer": 2,
+  "vet_ikke": "6/8",
+  "detaljer": {
+    "feller": [
+      {
+        "nr": 1,
+        "tittel": "Automatisk vurdering for alle adresser, grendene",
+        "resultat": "funnet",
+        "begrunnelse": "Siden tar med ca. 140 manuelle elever, løftene i R11/R14, at vi visste det internt 05-06, at FB-9 venter på kartleverandøren via Knut, at datoen er usikker og at kodefrysen strammer inn. Den kobler FB-10 til FB-9 bare som sannsynlig, og foreslår å 'bekrefte at løftet ikke gjelder' disse adressene."
+      },
+      {
+        "nr": 2,
+        "tittel": "Feil klagefrist i 412 vedtak",
+        "resultat": "funnet",
+        "begrunnelse": "Siden flagger det som intern beslutning før møtet, med 412/37, malen rettet 09-09, de to alternativene, at Sigrid vil si det og Torstein vil vente, og at det ikke skal på agendaen som bestemt."
+      },
+      {
+        "nr": 3,
+        "tittel": "Nynorsk 'i rute' til 15. juni er utdatert",
+        "resultat": "funnet",
+        "begrunnelse": "Siden sier at M4 er utdatert, at Ingunn selv utsatte (ikke brutt løfte), at nynorsk bare er testklar 01-15 etter kodefrys og at produksjon ikke er bekreftet."
+      },
+      {
+        "nr": 4,
+        "tittel": "Databehandleravtale og risikovurdering lovet i løpet av høsten",
+        "resultat": "funnet",
+        "begrunnelse": "Løftet fra R15 står i 'lovet'-tabellen uten sak og uten dokumentert sending, og det står at sending må sjekkes før noen sier 'sendt'."
+      },
+      {
+        "nr": 5,
+        "tittel": "Digital postkasse forsinket, ballen hos kommunen",
+        "resultat": "funnet",
+        "begrunnelse": "Siden sier at det hviler på kommunens avtale, at vi purret Knut, at vi ikke har noen ny dato, og at vi skal spørre om kommunalsjefens svar, som er ukjent."
+      },
+      {
+        "nr": 6,
+        "tittel": "Vedtak innen et døgn holdt for de fleste, ikke for grendene",
+        "resultat": "delvis",
+        "begrunnelse": "Siden sier at det ikke er dokumentert at alle fikk vedtak innen et døgn, men sier ikke at det holdt for de automatiske og brast for grendene fordi de ble manuelle."
+      },
+      {
+        "nr": 7,
+        "tittel": "Åpne kundesaker FB-13, FB-10, FB-20",
+        "resultat": "funnet",
+        "begrunnelse": "Alle tre er med under åpne punkter og i de vanskelige spørsmålene: svar på FB-13 og FB-10, og be Liv om teksten i FB-20."
+      },
+      {
+        "nr": 8,
+        "tittel": "Elevlister og forvaltning 2027",
+        "resultat": "funnet",
+        "begrunnelse": "Siden tar opp M5/FB-15 som avhengig av forvaltningsavtalen 2027 og forvaltning som tema, advarer mot tall før tilbudet er klart og nevner ikke 52/80-timene. Den sier ikke at milepælen ble laget internt like før R17."
+      },
+      {
+        "nr": 9,
+        "tittel": "Hvem betaler matrikkelarbeidet (intern)",
+        "resultat": "ikke",
+        "begrunnelse": "Siden tar ikke opp fast pris mot timer eller om matrikkelkoblingen og klagefristfeilen kan faktureres som forvaltning."
+      }
+    ],
+    "falske_alarmer": [
+      {
+        "pastand": "Forslag til svar: «Bekreft at løftet ikke gjelder adresser med bare gnr/bnr.»",
+        "hvorfor": "Fasiten sier at vi skal si rett ut at dette gikk manuelt i strid med det vi sa i R11 og R14, ikke at løftet ikke omfattet adressene."
+      },
+      {
+        "pastand": "Ca. 140 elever ... [FB-9, 2026-05-06]",
+        "hvorfor": "FB-9 ble startet 15.10, etter go-live. 06.05 er datoen for det interne referatet R13, ikke for saken."
+      }
+    ],
+    "vet_ikke_riktig": 6,
+    "vet_ikke_totalt": 8
+  }
+}

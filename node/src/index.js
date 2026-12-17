@@ -1,6 +1,6 @@
 // Startpunktet: npm start -- "oppgaven din"
-import { kjørAgent } from './agent.js';
-import { verksmester, eksempelOppgave } from './verksted.js';
+import { kjørVerksted, slugFor } from './kjoring.js';
+import { eksempelOppgave } from './verksted.js';
 
 if (!process.env.ANTHROPIC_API_KEY) {
   console.error('Mangler ANTHROPIC_API_KEY. Kopier .env.example til .env i roten av repoet og lim inn nøkkelen.');
@@ -10,4 +10,5 @@ if (!process.env.ANTHROPIC_API_KEY) {
 const oppgave = process.argv.slice(2).join(' ') || eksempelOppgave;
 console.log(`\n🎄 ${oppgave}\n`);
 
-await kjørAgent({ ...verksmester, oppgave });
+await kjørVerksted(oppgave);
+console.log(`\n📄 Siden er lagret i node/sider/${slugFor(oppgave)}.md`);
