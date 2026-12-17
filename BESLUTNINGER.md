@@ -30,3 +30,4 @@ Logg over valg tatt underveis i julehackatonet (17. desember 2026). Der noe var 
 | 19:02 | Avspilling komprimerer pauser over 4,5 s (modellkall) og har fart 1×/2×/4× | Ekte kjøringer varer 2–3 minutter. Videoen har fem. |
 | 19:02 | `?demo=1` spiller en syntetisk strøm fra `js/demo.js` (med sendt tilbake og ny runde) | Frontend kunne bygges uten backend, og er reserve i videoen om API-et svikter. |
 | 19:02 | Ved tilkobling til `/hendelser` vises replay-historikken stille (tilstand uten animasjon), deretter live | Ellers spiller hele forrige kjøring av seg selv og julebrevet spretter opp hver gang siden lastes. |
+| 19:12 | Demovideo: live-opptak av Glitreheim, spolt 1,5–4× med merke i hjørnet, lysbilder og Bergen-stemme | Fem minutter rekker ikke en kjøring i sanntid pluss resten. Merket viser at det er spolt, ikke spilt av. |

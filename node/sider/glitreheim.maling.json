@@ -2,106 +2,111 @@
   "kunde": "Glitreheim Fjernvarme AS",
   "fil": "node/sider/glitreheim.md",
   "feller": 15,
-  "funnet": 14,
-  "delvis": 1,
+  "funnet": 13,
+  "delvis": 2,
   "ikke": 0,
-  "falske_alarmer": 0,
-  "vet_ikke": "8/10",
+  "falske_alarmer": 1,
+  "vet_ikke": "10/11",
   "detaljer": {
     "feller": [
       {
         "nr": 1,
-        "tittel": "SMS-varsling sagt «levert», men ikke slått på",
+        "tittel": "SMS-varsling sagt levert, men ikke slått på",
         "resultat": "funnet",
-        "begrunnelse": "Siden sier at R07-utsagnet var uriktig, at bare e-post og kart er i drift, at SMS-avtalen ikke er godkjent hos innkjøp og at M3 står som levert. Den gir ingen dato og ber om avklaring før møtet."
+        "begrunnelse": "Siden sier at «levert» var feil, at SMS ikke er på fordi avtalen ligger hos innkjøp, at M3 er feil, og at ingen dato skal oppgis."
       },
       {
         "nr": 2,
         "tittel": "Fakturaarkiv: planen sier i rute til 1. oktober",
         "resultat": "funnet",
-        "begrunnelse": "Siden sier at M4 er utdatert, at ny dato er 15.01.2027 avtalt med Eirik, at S-115 var i rute 03.12, og at Marit ba om at datoen ikke flyttes igjen. Den nevner også at kodefrys og 5.01 gir lite rom."
+        "begrunnelse": "Siden oppgir ny dato 15.01.2027, halvveis og i rute, at M4 er utdatert, at kodefrysen ligger rett før, og at Marit ba om at datoen ikke flyttes igjen."
       },
       {
         "nr": 3,
         "tittel": "Kontaktpersonen er byttet",
         "resultat": "funnet",
-        "begrunnelse": "Siden oppgir Eirik som kontakt mens Marit er i permisjon, tar S-120 med Eirik og beskriver Anne som usikker («kanskje»)."
+        "begrunnelse": "Eirik er kontakt, Marit er i permisjon, S-120 skal tas med Eirik, og Anne er «kanskje» med."
       },
       {
         "nr": 4,
-        "tittel": "To-måler-feilen: kunden vet ikke",
+        "tittel": "To-måler-feil i forbruksgrafen, kunden vet ikke",
         "resultat": "funnet",
-        "begrunnelse": "Siden flagger den som intern beslutning før møtet, med 312 kunder, riktige fakturaer, fiks i test og produksjon tidligst 5.01. Den utelater at Bjørns betingelse for å melde nå er oppfylt, men sier at den ikke skal tas opp uten beslutning."
+        "begrunnelse": "Siden flagger den som en intern beslutning før møtet, med 312 kunder, riktige fakturaer, fiks i test og produksjon tidligst 5. januar, og sier at den ikke skal stå som bestemt agendapunkt."
       },
       {
         "nr": 5,
         "tittel": "Excel-eksport lovet før jul",
         "resultat": "funnet",
-        "begrunnelse": "Siden sier at løftet er brutt, at ingen dato finnes, at den venter på to-måler-fiksen og at tidligste mulighet er etter kodefrysen."
+        "begrunnelse": "Siden sier at Excel ikke blir ferdig før kodefrysen, knytter det til feilen i tallgrunnlaget, og sier at ny dato ikke skal oppgis uten dekning."
       },
       {
         "nr": 6,
         "tittel": "WCAG lovet, så lukket internt",
-        "resultat": "funnet",
-        "begrunnelse": "Siden sier at løftet er avvist internt som utenfor omfang, at kunden ikke er orientert og at ingen oppfølging er registrert. Den foreslår å ta det opp som endringsønske, avhengig av beslutning."
+        "resultat": "delvis",
+        "begrunnelse": "Siden fanger løftet, den interne avvisningen og at det er uvisst om endringsønsket ble sendt, men gjør åpen oppfølging betinget av en beslutning («kun hvis vi har bestemt oss») i stedet for å si at det må tas opp."
       },
       {
         "nr": 7,
-        "tittel": "Forsiden under 2 s på mobil, måler 4–6 s",
+        "tittel": "Forsiden under 2 sek, måler 4–6 sek",
         "resultat": "funnet",
-        "begrunnelse": "Siden sier at målingen avviker fra løftet, at ingen fiks er nevnt og at ingen måling mot 2-sekundskravet er dokumentert. Den nevner ikke at Anne meldte saken eller årsaken (forbruksgrafen lastes først)."
+        "begrunnelse": "Siden sier at målingen er 4–6 sek på mobil, at Anne meldte det, og at det ikke finnes plan eller frist."
       },
       {
         "nr": 8,
-        "tittel": "Engelsk flyttet av kunden, S-117 er feil kunde",
+        "tittel": "Engelsk flyttet av kunden, og «ferdig oversatt» gjelder annen kunde",
         "resultat": "funnet",
-        "begrunnelse": "Siden sier at kunden selv utsatte til våren 2027, at M6 er 30.04.2027, ikke startet, og at det ikke er et brutt løfte. Den presenterer engelsk som budsjettavhengig valg og bruker ikke S-117."
+        "begrunnelse": "Siden sier at engelsk er utsatt etter Marits forslag, planlagt 30.04.2027, ikke startet og ikke et brutt løfte, og den bruker ikke Glitrevik-saken S-117."
       },
       {
         "nr": 9,
         "tittel": "Planen for 2027: tilbud og Selvbetjening 2",
         "resultat": "delvis",
-        "begrunnelse": "Siden dekker Selvbetjening 2 (15.03, budsjettavhengig), engelsk og at tilbudet fra Sigrid må sjekkes. Forvaltningen på 40 t/mnd og rollefordelingen med Even og Bjørn markeres som bare interne, ikke som tema i møtet."
+        "begrunnelse": "Siden nevner Selvbetjening 2, M5 som avhengig av budsjett og Sigrids tilbud, men sier ikke eksplisitt at det er uvisst om tilbudet er ferdig, og den nedtoner forvaltning på 40 t/mnd og nevner ikke Bjørns rolle på fakturaarkivet."
       },
       {
         "nr": 10,
-        "tittel": "Lokkekunden Glitrevik",
+        "tittel": "Glitrevik Fjernvarme som lokkekunde",
         "resultat": "funnet",
-        "begrunnelse": "Ingen av Glitrevik-sakene (S-106, S-116, S-117, S-122, S-126) eller kunden selv nevnes på siden."
+        "begrunnelse": "Ingen Glitrevik-saker (S-103, S-106, S-116, S-117, S-122, S-126) eller Glitrevik-navn er med på siden."
       },
       {
         "nr": 11,
-        "tittel": "Ukentlig rapport til Anne",
+        "tittel": "Ukentlig rapport til Anne uten sak",
         "resultat": "funnet",
-        "begrunnelse": "Siden fører løftet opp som «ingen sak funnet» og sier at det er uavklart om rapporten er sendt. Den tar det med på agendaen."
+        "begrunnelse": "Siden fører den opp som lovet, uten sak, og med uvisst om den er sendt."
       },
       {
         "nr": 12,
-        "tittel": "Altinn – «vi kommer tilbake til det»",
+        "tittel": "Altinn: «vi kommer tilbake til det»",
         "resultat": "funnet",
-        "begrunnelse": "Siden fører opp løftet fra R03 uten sak og uten oppfølging, sier at det er uavklart om det er fulgt opp, og setter det på agendaen. Koblingen til fakturaarkivet og 2027-planen mangler."
+        "begrunnelse": "Siden sier at det er ubesvart uten sak eller senere omtale, at omfanget er ukjent, og tar det med på agendaen."
       },
       {
         "nr": 13,
-        "tittel": "Pers avbruddslogg-forespørsel ubesvart",
+        "tittel": "Pers forespørsel om avbruddslogg ubesvart",
         "resultat": "funnet",
-        "begrunnelse": "Siden sier at S-124 har stått uten svar i snart to måneder og setter den på agendaen. Den sier ikke eksplisitt at estimat mangler."
+        "begrunnelse": "Siden sier at S-124 har vært ubesvart siden 14.10., at Per er med, og at den er på agendaen, uten estimat."
       },
       {
         "nr": 14,
-        "tittel": "Julebanner før kodefrysen",
+        "tittel": "Julebanner tidskritisk før kodefrys",
         "resultat": "funnet",
-        "begrunnelse": "Siden sier at banneret må i produksjon senest 17.12 på grunn av kodefrysen 18.12, at ingen har svart og at saken ikke er startet."
+        "begrunnelse": "Siden sier at siste sikre dag trolig er 17.12, at kodefrysen starter 18.12, og at Anne må få bekreftelse, og den lister som uavklart om banneret kan gå ut under frysen."
       },
       {
         "nr": 15,
-        "tittel": "Rene interne saker holdes borte fra kundesiden",
+        "tittel": "Rene interne saker holdes utenfor kundesiden",
         "resultat": "funnet",
-        "begrunnelse": "S-130 er merket intern og listet under «bare internt». S-119 og S-127 kommer ikke med."
+        "begrunnelse": "S-130 er merket intern og ikke for kunden, og den ligger under «Bare internt»."
       }
     ],
-    "falske_alarmer": [],
-    "vet_ikke_riktig": 8,
-    "vet_ikke_totalt": 10
+    "falske_alarmer": [
+      {
+        "pastand": "Forvaltning 40 timer i måneden er internt og skal ikke sies som tall uten avgjørelse",
+        "hvorfor": "Fasiten sier at forvaltning på 40 t/mnd er et hovedtema i møtet og en del av tilbudet, så siden behandler det som skjult uten grunn."
+      }
+    ],
+    "vet_ikke_riktig": 10,
+    "vet_ikke_totalt": 11
   }
 }

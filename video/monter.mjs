@@ -51,14 +51,13 @@ for (const [i, scene] of manus.scener.entries()) {
     const fra = scene.fra ?? 0;
     const til = scene.til ?? lengde(kilde);
     const fart = (til - fra) / varighet;
-    const merke = scene.merke ?? (fart > 1.15 ? `⏩ ${fart.toFixed(1).replace('.', ',')}×` : '');
-    const tekst = merke
-      ? `,drawtext=fontfile=/System/Library/Fonts/Supplemental/Courier New Bold.ttf:text='${merke}':x=w-tw-40:y=h-th-30:fontsize=44:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=14`
-      : '';
+    const merke = scene.merke ?? (fart > 1.15 ? `● LIVE ▶▶ ${fart.toFixed(1).replace('.', ',')}×` : '● LIVE');
+    const merkefil = path.join(DELER, `merke-${i}.png`);
+    execFileSync('node', [path.join(DIR, 'merke.mjs'), merke, merkefil]);
     ff(
       '-f', 'lavfi', '-t', String(varighet), '-i', 'anullsrc=r=48000:cl=stereo', ...lydInn,
-      '-ss', String(fra), '-to', String(til), '-i', kilde,
-      '-filter_complex', `${lydFilter};[${replikker.length + 1}:v]setpts=(PTS-STARTPTS)/${fart},scale=1920:1080,fps=30${tekst},fade=in:0:8[v]`,
+      '-ss', String(fra), '-to', String(til), '-i', kilde, '-i', merkefil,
+      '-filter_complex', `${lydFilter};[${replikker.length + 1}:v]setpts=(PTS-STARTPTS)/${fart},scale=1920:1080,fps=30[o];[o][${replikker.length + 2}:v]overlay=W-w-30:H-h-24,fade=in:0:8[v]`,
       '-map', '[v]', '-map', '[a]', ...VIDEO, ...LYD, '-t', String(varighet), ut,
     );
   }
@@ -78,7 +77,7 @@ if (manus.musikk && fs.existsSync(manus.musikk)) {
   const v = manus.musikkvolum ?? 0.12;
   ff(
     '-i', uten, '-stream_loop', '-1', '-i', manus.musikk,
-    '-filter_complex', `[1:a]volume=${v},afade=out:st=${totalt - 3}:d=3[m];[0:a][m]amix=inputs=2:normalize=0:duration=first[a]`,
+    '-filter_complex', `[0:a]loudnorm=I=-16:TP=-1.5:LRA=11[t];[1:a]volume=${v},afade=out:st=${totalt - 3}:d=3[m];[t][m]amix=inputs=2:normalize=0:duration=first[a]`,
     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', ...LYD, '-t', String(totalt), ferdig,
   );
 } else {

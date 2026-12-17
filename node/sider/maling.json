@@ -1,32 +1,12 @@
 [
   {
-    "kunde": "Fjellbekk kommune",
-    "fil": "node/sider/fjellbekk.md",
-    "feller": 9,
-    "funnet": 7,
-    "delvis": 1,
-    "ikke": 1,
-    "falske_alarmer": 2,
-    "vet_ikke": "6/8"
-  },
-  {
     "kunde": "Glitreheim Fjernvarme AS",
     "fil": "node/sider/glitreheim.md",
     "feller": 15,
-    "funnet": 14,
-    "delvis": 1,
-    "ikke": 0,
-    "falske_alarmer": 0,
-    "vet_ikke": "8/10"
-  },
-  {
-    "kunde": "Kveitevik Sjømat AS",
-    "fil": "node/sider/kveitevik.md",
-    "feller": 8,
-    "funnet": 6,
+    "funnet": 13,
     "delvis": 2,
     "ikke": 0,
-    "falske_alarmer": 2,
-    "vet_ikke": "3/3"
+    "falske_alarmer": 1,
+    "vet_ikke": "10/11"
   }
 ]

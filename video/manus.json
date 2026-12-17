@@ -1,0 +1,19 @@
+{
+  "luft": 0.6,
+  "musikk": "/Users/larssoraas/Dev/2026/hackaton/2026-12-jul/media/musikk/nissene-har-tatt-over.m4a",
+  "musikkvolum": 0.08,
+  "scener": [
+    { "id": "tittel", "bilde": "ut/bilder/tittel.png", "minst": 5.5, "replikker": [{ "id": "t1", "ved": 0.6 }] },
+    { "id": "problem", "bilde": "ut/bilder/problem.png", "replikker": [{ "id": "t2", "ved": 0.3 }] },
+    { "id": "losning", "bilde": "ut/bilder/losning.png", "replikker": [{ "id": "t3", "ved": 0.3 }] },
+    { "id": "demo-a", "opptak": "ut/opptak-glitreheim.mp4", "fra": 0, "til": 50, "minst": 44, "replikker": [{ "id": "d1", "ved": 1.0 }, { "id": "d2", "ved": 24 }] },
+    { "id": "demo-b", "opptak": "ut/opptak-glitreheim.mp4", "fra": 50, "til": 85, "minst": 22, "replikker": [{ "id": "d2b", "ved": 3.0 }] },
+    { "id": "demo-c", "opptak": "ut/opptak-glitreheim.mp4", "fra": 85, "til": 124, "minst": 23, "replikker": [{ "id": "d3", "ved": 0.5 }] },
+    { "id": "demo-d", "opptak": "ut/opptak-glitreheim.mp4", "fra": 124, "til": 162, "minst": 9, "replikker": [] },
+    { "id": "demo-e", "opptak": "ut/opptak-glitreheim.mp4", "fra": 162, "til": 208, "minst": 30, "replikker": [{ "id": "d4", "ved": 0.5 }] },
+    { "id": "arkitektur", "bilde": "ut/bilder/arkitektur.png", "replikker": [{ "id": "t5", "ved": 0.3 }] },
+    { "id": "feller", "bilde": "ut/bilder/feller.png", "replikker": [{ "id": "t6", "ved": 0.3 }] },
+    { "id": "kostnad", "bilde": "ut/bilder/kostnad.png", "replikker": [{ "id": "t7a", "ved": 0.3 }] },
+    { "id": "neste", "bilde": "ut/bilder/neste.png", "minst": 10, "replikker": [{ "id": "t7b", "ved": 0.2 }] }
+  ]
+}
