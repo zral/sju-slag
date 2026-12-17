@@ -1,3 +1,32 @@
+# 🍪 Sju slag: nisseverkstedet
+
+**Vårt bidrag til julehackatonet i javaBin Bergen, 17. desember 2026.** Én verksmester og fem nisser forbereder kundemøtet ditt: hva vi lovet, hva som faktisk er levert, hva som er internt, og hva vi ikke vet. Alt vises live i et animert pixelverksted med kaffepauser og tokentellere.
+
+```bash
+cp .env.example .env              # lim inn nøkkelen
+cd node && npm install
+npm run server                    # http://localhost:4242 – velg kunde og trykk Start
+npm start -- "Jeg har møte med Kveitevik Sjømat klokken 13 i dag om juleeksporten og det som gjenstår. Lag forberedelsessiden."
+node src/mal.js                   # målenissen: scorer sidene i node/sider/ mot FELLER.md
+```
+
+| Agent | Jobb | Verktøy |
+|---|---|---|
+| 🎅 verksmesteren | Fordeler, avgjør uenighet med nye presise oppdrag, setter sammen siden | nissene |
+| 📜 historikknissen | Møtereferatene: løfter, hvem, når, kundemøte eller internt | `les_referater`, `sok_i_referater` |
+| 🔨 saksnissen | Saksverktøyet: hva som faktisk er gjort, kommentarene, synlig for kunden | `hent_saker` |
+| 🛷 leveransenissen | Leveranseplanen: milepæler, datoer, foreldet status | `les_leveranseplan` |
+| ⚖️ advokatnissen | Djevelens advokat: de tre vanskeligste spørsmålene, med forslag til svar | ingen, bare utkastet |
+| 🔍 kontrollnissen | Sjekker hver påstand mot kildene og stempler GODKJENT eller SENDES TILBAKE | alle leseverktøyene |
+
+Flyten: verksmesteren sender historikk-, saks- og leveransenissen **samtidig** (og venter på den tregeste, med kaffe), bygger lovet mot levert, sender utkastet til advokat- og kontrollnissen **samtidig**, retter det kontrollnissen sender tilbake, og leverer siden med kilde på hver påstand.
+
+**Målt mot fellene** (`FELLER.md`, `node/sider/maling.json`): 27 av 32 feller funnet, 4 delvis, 1 bom, 4 falske alarmer over de tre kundene. Ca. 5 kr og 2½ minutt per side. Svakheter vi vet om: Kveitevik-siden sier «vet ikke» om en dato kildene faktisk avgjør, og én Fjellbekk-kilde fikk feil dato. Valgene vi tok underveis står i `BESLUTNINGER.md`, og kontrakten mellom agentene og visningen i `node/KONTRAKT.md`.
+
+Bygget med Claude Code, som delte jobben på fire underagenter (backend, pixelverksted, Codex-bilder og fellefasit). Bildene er laget med Codex, stemmen i videoen med ElevenLabs.
+
+---
+
 # 🍪 Sju slag
 
 ![Megakart over oppgaven](kart.jpg)

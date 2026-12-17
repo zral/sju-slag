@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sju slag – Nisseverkstedet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<link rel="stylesheet" href="verksted.css">
+</head>
+<body>
+<div id="scene-ramme">
+  <div id="stage">
+    <header id="topp">
+      <div class="logo"><span class="stjerne">★</span> SJU SLAG <small>Nisseverkstedet</small></div>
+      <div id="kunder" class="knapperad"></div>
+      <button id="start" class="knapp stor">▶ Start</button>
+      <div class="knapperad avspill">
+        <button id="demo" class="knapp" title="Syntetisk demo uten server">Demo</button>
+        <button id="siste" class="knapp" title="Spill av siste kjøring fra serveren">⟲ Siste</button>
+        <span class="fart">
+          <button class="knapp fartknapp aktiv" data-fart="1">1×</button>
+          <button class="knapp fartknapp" data-fart="2">2×</button>
+          <button class="knapp fartknapp" data-fart="4">4×</button>
+        </span>
+        <button id="vis-side" class="knapp" disabled>📜 Siden</button>
+      </div>
+    </header>
+
+    <main id="verksted">
+      <canvas id="bakgrunn" width="1440" height="810"></canvas>
+      <canvas id="scene" width="1440" height="810"></canvas>
+      <canvas id="tekst" width="1440" height="810"></canvas>
+      <div id="intro">
+        <img id="tittelbilde" alt="" hidden>
+        <div class="intro-tekst">
+          <h1>Nisseverkstedet</h1>
+          <p>Seks nisser forbereder kundemøtet ditt</p>
+          <p class="blink">Velg kunde og trykk «▶ Start»</p>
+        </div>
+      </div>
+      <div id="status"></div>
+    </main>
+
+    <section id="nisserad"></section>
+
+    <aside id="side">
+      <div id="maler" class="panel">
+        <h2>Kostnadsmåler</h2>
+        <div class="maler-innhold">
+          <canvas id="stromp" width="60" height="80"></canvas>
+          <div class="tall">
+            <div class="nok" id="tot-nok">kr 0,00</div>
+            <div class="usd" id="tot-usd">$0.0000</div>
+            <div class="tok"><span>⬇ inn</span> <b id="tot-inn">0</b></div>
+            <div class="tok"><span>⬆ ut</span> <b id="tot-ut">0</b></div>
+            <div class="tok"><span>🧠 kall</span> <b id="tot-kall">0</b></div>
+          </div>
+        </div>
+      </div>
+      <div id="logg" class="panel">
+        <h2>Hendelseslogg</h2>
+        <ol id="loggliste"></ol>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="brev" hidden>
+  <div class="pergament">
+    <button id="lukk-brev" class="lukk" title="Lukk">✕</button>
+    <div class="segl">🎅</div>
+    <div class="brevhode">Julebrev fra verkstedet</div>
+    <article id="brevinnhold"></article>
+  </div>
+</div>
+
+<script type="module" src="js/verksted.js"></script>
+</body>
+</html>
