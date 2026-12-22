@@ -11,7 +11,7 @@ Logg over valg tatt underveis i julehackatonet (17. desember 2026). Der noe var 
 | 18:43 | Pixelverksted tegnes i canvas i koden, bakgrunn og plakat fra Codex | Sprites må animeres og farges per nisse. Codex brukes der den er best: stemningsbilder. |
 | 18:43 | Kostnad regnes i serveren per kall (USD og NOK) og sendes med hendelsene | Én sannhet for tokentellerne, uansett hvor visningen kjører. |
 | 18:43 | Stemme i videoen fra ElevenLabs (MCP) | Krav fra teamet. |
-| 18:50 | Fork til github.com/zral/sju-slag (remote `fork`) | Reglene: alt som vises ligger i forken. |
+| 18:50 | Fork til github.com/zral/sju-slag. `origin` er forken, `upstream` er startrepoet og kan ikke pushes til | Reglene: alt som vises ligger i forken. Startrepoet skal aldri få våre commits. |
 | 18:50 | Fortellerstemme: «Fredrik – Natural Norwegian (Bergen)» i ElevenLabs | javaBin Bergen. Teamets egen klonede stemme fantes også, men en nøytral forteller passer en jurert video bedre. |
 | 18:50 | Video settes sammen med Playwright-opptak + ffmpeg, lysbilder som HTML | Raskest å få ferdig innen 21:00, og vi har gjort det før. |
 | 18:50 | Pris for `claude-sonnet-5-5` satt lik Sonnet 5: 2 USD inn / 10 USD ut per million tokens, cache-skriving 1,25 × inn, cache-lesing 0,1 × inn | Modellen står ikke i prislisten i claude-api-skillen (bare Sonnet 5 og Opus 5.5). Kan overstyres med `PRIS_INN_USD`/`PRIS_UT_USD` i `.env`. |
